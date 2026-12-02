@@ -1,0 +1,570 @@
+
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Анкета диктора</title>
+
+<style>
+  :root {
+    --bg:#f6f5f2;
+    --card:#fff;
+    --ink:#1d1d1b;
+    --muted:#666;
+    --line:#d9d6cf;
+    --accent:#2f5d8a;
+    --err:#b3261e;
+  }
+
+  * { box-sizing:border-box; }
+
+  body {
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  }
+
+  main {
+    max-width:720px;
+    margin:0 auto;
+    padding:24px 16px 64px;
+  }
+
+  h1 { font-size:1.5rem; margin:0 0 4px; }
+  .sub { color:var(--muted); margin:0 0 20px; }
+
+  fieldset {
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:8px;
+    padding:16px 16px 4px;
+    margin:0 0 16px;
+  }
+
+  legend { font-weight:600; padding:0 6px; }
+  .row { margin:0 0 14px; }
+
+  label.t {
+    display:block;
+    font-weight:500;
+    margin-bottom:4px;
+  }
+
+  .hint { color:var(--muted); font-size:.875rem; }
+
+  input[type=text],
+  input[type=number],
+  select,
+  textarea {
+    width:100%;
+    padding:8px 10px;
+    border:1px solid var(--line);
+    border-radius:6px;
+    font:inherit;
+    background:#fff;
+    color:var(--ink);
+  }
+
+  textarea { min-height:80px; resize:vertical; }
+  .opts label { display:block; padding:3px 0; }
+
+  table.bfi {
+    width:100%;
+    border-collapse:collapse;
+    font-size:.9rem;
+  }
+
+  table.bfi th,
+  table.bfi td {
+    padding:6px 4px;
+    text-align:center;
+    border-bottom:1px solid var(--line);
+  }
+
+  table.bfi td:first-child,
+  table.bfi th:first-child { text-align:left; }
+
+  table.bfi th {
+    font-weight:500;
+    color:var(--muted);
+    font-size:.75rem;
+  }
+
+  table.bfi td:first-child { width:65%; }
+
+  button {
+    background:var(--accent);
+    color:#fff;
+    border:0;
+    border-radius:6px;
+    padding:10px 18px;
+    font:inherit;
+    cursor:pointer;
+  }
+
+  button:disabled { opacity:.5; cursor:default; }
+
+  button.ghost {
+    background:#fff;
+    color:var(--accent);
+    border:1px solid var(--accent);
+  }
+
+  #status {
+    margin:16px 0;
+    padding:12px;
+    border-radius:6px;
+    display:none;
+  }
+
+  #status.ok { display:block; background:#e6f2e6; }
+  #status.warn { display:block; background:#fff3d6; }
+  #status.err { display:block; background:#fbe4e2; color:var(--err); }
+
+  @media (max-width:520px) {
+    table.bfi th, table.bfi td { padding:6px 1px; }
+    table.bfi td:first-child { width:58%; }
+  }
+</style>
+</head>
+
+<body>
+<main>
+  <h1>Анкета диктора</h1>
+  <p class="sub">Пожалуйста, заполните анкету перед записью.</p>
+
+  <form id="f" novalidate>
+
+    <fieldset>
+      <legend>О вас</legend>
+
+      <div class="row">
+        <label class="t" for="full_name">Имя и фамилия</label>
+        <input type="text" id="full_name" name="full_name"
+               autocomplete="name" required>
+      </div>
+
+      <div class="row">
+        <label class="t" for="sex">Пол</label>
+        <select id="sex" name="sex" required>
+          <option value="">выберите</option>
+          <option>женский</option>
+          <option>мужской</option>
+          <option>предпочитаю не указывать</option>
+        </select>
+      </div>
+
+      <div class="row">
+        <label class="t" for="age">Возраст (полных лет)</label>
+        <input type="number" id="age" name="age" min="16" max="99" required>
+      </div>
+
+      <div class="row">
+        <label class="t" for="childhood_region">Где вы выросли (до 16 лет)</label>
+        <input type="text" id="childhood_region" name="childhood_region" required>
+        <div class="hint">Город или регион. Нужно, чтобы учесть диалект.</div>
+      </div>
+
+      <div class="row">
+        <label class="t" for="current_city">Где живёте сейчас</label>
+        <input type="text" id="current_city" name="current_city" required>
+      </div>
+
+      <div class="row">
+        <label class="t" for="native_language">Родной язык</label>
+        <input type="text" id="native_language" name="native_language"
+               value="русский" required>
+      </div>
+
+      <div class="row">
+        <label class="t" for="other_languages">Другие языки, которыми владеете</label>
+        <input type="text" id="other_languages" name="other_languages"
+               placeholder="если нет, оставьте пустым">
+      </div>
+
+      <div class="row">
+        <label class="t" for="education">Образование</label>
+        <select id="education" name="education" required>
+          <option value="">выберите</option>
+          <option>среднее</option>
+          <option>бакалавриат (студент или выпускник)</option>
+          <option>магистратура</option>
+          <option>аспирантура или выше</option>
+        </select>
+      </div>
+
+      <div class="row">
+        <label class="t" for="profession">Профессия или направление обучения</label>
+        <input type="text" id="profession" name="profession" required>
+      </div>
+
+      <div class="row">
+        <span class="t" style="font-weight:500">
+          Опыт работы с голосом (можно несколько)
+        </span>
+        <div class="opts">
+          <label><input type="checkbox" name="voice_training" value="актёрская речь"> актёрская речь</label>
+          <label><input type="checkbox" name="voice_training" value="пение"> пение</label>
+          <label><input type="checkbox" name="voice_training" value="преподавание или публичные выступления"> преподавание или публичные выступления</label>
+          <label><input type="checkbox" name="voice_training" value="радио или подкасты"> радио или подкасты</label>
+          <label><input type="checkbox" name="voice_training" value="нет"> нет</label>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Голос и слух</legend>
+
+      <div class="row">
+        <label class="t" for="smoking">Курение</label>
+        <select id="smoking" name="smoking" required>
+          <option value="">выберите</option>
+          <option>не курю</option>
+          <option>курю</option>
+          <option>бросил(а)</option>
+        </select>
+      </div>
+
+      <div class="row">
+        <label class="t" for="voice_today">Состояние голоса сегодня</label>
+        <select id="voice_today" name="voice_today" required>
+          <option value="">выберите</option>
+          <option>обычное</option>
+          <option>лёгкая осиплость</option>
+          <option>простуда или заложен нос</option>
+          <option>другое</option>
+        </select>
+      </div>
+
+      <div class="row">
+        <label class="t" for="voice_chronic">Хронические проблемы с голосом</label>
+        <input type="text" id="voice_chronic" name="voice_chronic"
+               placeholder="если нет, оставьте пустым">
+      </div>
+
+      <div class="row">
+        <label class="t" for="hearing">Слух</label>
+        <select id="hearing" name="hearing" required>
+          <option value="">выберите</option>
+          <option>нет проблем</option>
+          <option>есть проблемы</option>
+        </select>
+      </div>
+
+      <div class="row">
+        <label class="t" for="height_cm">Рост, см (необязательно)</label>
+        <input type="number" id="height_cm" name="height_cm"
+               min="120" max="230">
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Состояние во время записи</legend>
+      <p class="hint">
+        Пожалуйста, оцените своё состояние непосредственно перед записью.
+      </p>
+
+      <div class="row">
+        <label class="t" for="mood">Какое у вас сейчас настроение?</label>
+        <select id="mood" name="mood">
+          <option value="">Не хочу отвечать</option>
+          <option>Очень плохое</option>
+          <option>Скорее плохое</option>
+          <option>Нейтральное</option>
+          <option>Скорее хорошее</option>
+          <option>Очень хорошее</option>
+        </select>
+      </div>
+
+      <div class="row">
+        <label class="t" for="wellbeing">
+          Как вы оцениваете своё общее самочувствие?
+        </label>
+        <select id="wellbeing" name="wellbeing">
+          <option value="">Не хочу отвечать</option>
+          <option>Плохое</option>
+          <option>Скорее плохое</option>
+          <option>Удовлетворительное</option>
+          <option>Хорошее</option>
+          <option>Очень хорошее</option>
+        </select>
+      </div>
+
+      <div class="row">
+        <label class="t" for="fatigue">
+          Насколько вы устали к моменту записи?
+        </label>
+        <select id="fatigue" name="fatigue">
+          <option value="">Не хочу отвечать</option>
+          <option>Совсем не устал(а)</option>
+          <option>Немного устал(а)</option>
+          <option>Умеренно устал(а)</option>
+          <option>Сильно устал(а)</option>
+          <option>Очень сильно устал(а)</option>
+        </select>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Черты личности (BFI-10)</legend>
+
+      <p class="hint">
+        Шкала: 1 — совершенно не согласен(а), 2 — немного не согласен(а),
+        3 — нейтрально, 4 — немного согласен(а),
+        5 — совершенно согласен(а).
+      </p>
+
+      <p><strong>Я – человек…</strong></p>
+
+      <table class="bfi" id="bfi"></table>
+    </fieldset>
+
+    <fieldset>
+      <legend>Самовосприятие</legend>
+
+      <div class="row">
+        <label class="t" for="self_perception">
+          Как, по-вашему, вас обычно воспринимают по голосу?
+        </label>
+        <textarea id="self_perception" name="self_perception"
+                  placeholder="своими словами, 1–2 предложения"></textarea>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Согласие</legend>
+
+      <p class="hint">
+        Здесь должен стоять текст согласия, утверждённый вашим университетом.
+      </p>
+
+      <div class="opts" style="margin-bottom:12px">
+        <label>
+          <input type="checkbox" id="consent_analysis"
+                 name="consent_analysis" value="1" required>
+          Согласен(на) на использование записей для научного анализа (обязательно)
+        </label>
+
+        <label>
+          <input type="checkbox" name="consent_publication" value="1">
+          Согласен(на) на публикацию коротких фрагментов записей в статьях и на докладах
+        </label>
+
+        <label>
+          <input type="checkbox" name="consent_sharing" value="1">
+          Согласен(на) на передачу корпуса другим исследователям для научных целей
+        </label>
+      </div>
+    </fieldset>
+
+    <button type="submit" id="send">Отправить</button>
+
+    <div id="status" role="status"></div>
+
+    <p>
+      <button type="button" class="ghost" id="dl" style="display:none">
+        Скачать копию ответа (JSON)
+      </button>
+    </p>
+
+  </form>
+</main>
+
+<script>
+const CONFIG = {
+  URL: 'https://script.google.com/macros/s/AKfycbxL8v0HLeWzCAy_hgBuGveck-3Y3ozoEmWWhmrXmY0tn575MTLNqfCYInLaXwXqD4r1/exec',
+  TOKEN: 'Tyazholy_swag_bro_samy_luchshiy_rap'
+};
+
+const BFI = [
+  ['... замкнутый', true, 'E'],
+  ['... в целом, доверяющий другим людям', false, 'A'],
+  ['... достаточно ленивый', true, 'C'],
+  ['... расслабленный, хорошо справляющийся со стрессом', true, 'N'],
+  ['... имеющий мало увлечений, связанных с искусством', true, 'O'],
+  ['... общительный', false, 'E'],
+  ['... склонный спорить и видеть в других недостатки', true, 'A'],
+  ['... работающий основательно', false, 'C'],
+  ['... легко начинающий нервничать', false, 'N'],
+  ['... обладающий богатым воображением', false, 'O']
+];
+
+const $ = id => document.getElementById(id);
+
+// Создание таблицы BFI-10
+(function buildBfi() {
+  let html = '<tr><th></th>' +
+    [1, 2, 3, 4, 5].map(n => '<th>' + n + '</th>').join('') +
+    '</tr>';
+
+  BFI.forEach((item, index) => {
+    const number = index + 1;
+
+    html += '<tr><td>' + number + '. ' + item[0] + '</td>';
+
+    [1, 2, 3, 4, 5].forEach(value => {
+      html += '<td><input type="radio" name="bfi' +
+        number + '" value="' + value + '"' +
+        (value === 1 ? ' required' : '') +
+        ' aria-label="Пункт ' + number + ', ' + value + '"></td>';
+    });
+
+    html += '</tr>';
+  });
+
+  $('bfi').innerHTML = html;
+})();
+
+function collect() {
+  const fd = new FormData($('f'));
+  const rec = {};
+
+  const fields = [
+    'full_name',
+    'sex',
+    'age',
+    'childhood_region',
+    'current_city',
+    'native_language',
+    'other_languages',
+    'education',
+    'profession',
+    'smoking',
+    'voice_today',
+    'voice_chronic',
+    'hearing',
+    'height_cm',
+    'self_perception',
+    'mood',
+    'wellbeing',
+    'fatigue'
+  ];
+
+  fields.forEach(key => {
+    rec[key] = (fd.get(key) || '').toString().trim();
+  });
+
+  rec.voice_training = fd.getAll('voice_training').join('; ');
+
+  rec.consent_analysis = fd.get('consent_analysis') ? 1 : 0;
+  rec.consent_publication = fd.get('consent_publication') ? 1 : 0;
+  rec.consent_sharing = fd.get('consent_sharing') ? 1 : 0;
+
+  // Сохраняются исходные ответы BFI-10.
+  // Расчёт шкал выполняется в Apps Script.
+  for (let i = 1; i <= 10; i++) {
+    rec['bfi' + i] = Number(fd.get('bfi' + i));
+  }
+
+  rec.timestamp = new Date().toISOString();
+
+  return rec;
+}
+
+function show(kind, message) {
+  const status = $('status');
+  status.className = kind;
+  status.textContent = message;
+}
+
+function backup(rec) {
+  try {
+    const all = JSON.parse(
+      localStorage.getItem('speakers_backup') || '[]'
+    );
+
+    all.push(rec);
+
+    localStorage.setItem(
+      'speakers_backup',
+      JSON.stringify(all)
+    );
+  } catch (e) {
+    // Резервное сохранение может быть недоступно.
+  }
+}
+
+function enableDownload(rec) {
+  const button = $('dl');
+  button.style.display = '';
+
+  button.onclick = () => {
+    const blob = new Blob(
+      [JSON.stringify(rec, null, 2)],
+      { type: 'application/json' }
+    );
+
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+
+    a.href = url;
+    a.download = 'speaker_metadata_backup.json';
+    a.click();
+
+    URL.revokeObjectURL(url);
+  };
+}
+
+$('f').addEventListener('submit', async event => {
+  event.preventDefault();
+
+  if (!$('f').reportValidity()) {
+    show('err', 'Заполните отмеченные поля.');
+    return;
+  }
+
+  const rec = collect();
+
+  backup(rec);
+  enableDownload(rec);
+
+  const button = $('send');
+  button.disabled = true;
+
+  show('warn', 'Отправляю…');
+
+  try {
+    const response = await fetch(CONFIG.URL, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'text/plain;charset=utf-8'
+      },
+      body: JSON.stringify({
+        token: CONFIG.TOKEN,
+        record: rec
+      })
+    });
+
+    const result = await response.json();
+
+    if (result.status !== 'ok') {
+      throw new Error(
+        result.message || 'Не удалось сохранить данные'
+      );
+    }
+
+    show(
+      'ok',
+      'Анкета отправлена. Код диктора: ' + result.speaker_id + '.'
+    );
+
+    $('f').reset();
+    $('native_language').value = 'русский';
+    $('dl').style.display = 'none';
+
+  } catch (error) {
+    console.error(error);
+
+    show(
+      'err',
+      'Не удалось подтвердить отправку. Перед повторной отправкой проверьте Google Таблицу, чтобы не создать дубликат. При необходимости скачайте резервную копию ответа.'
+    );
+  }
+
+  button.disabled = false;
+});
+</script>
+</body>
+</html>
