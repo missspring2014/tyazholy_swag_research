@@ -192,12 +192,13 @@
         <label class="t" for="participant_code">Индивидуальный код участника</label>
         <input type="text" id="participant_code" name="participant_code"
                placeholder="например, 01" autocomplete="off"
-               autocapitalize="characters" spellcheck="false"
-               pattern="[Ss][0-9]{3,}" title="Введите выданный вам код, например S001"
+               inputmode="numeric" spellcheck="false"
+               pattern="[0-9]{2,}"
+               title="Введите выданный вам номер, например 01"
                required>
         <div class="hint">
-          Введите код, который вы получили для участия в исследовании.
-          Не вводите здесь имя или фамилию.
+          Введите номер, который вы получили для участия в исследовании.
+          Например, 01.
         </div>
       </div>
 
@@ -442,7 +443,6 @@ function collect() {
     rec[key] = (fd.get(key) || '').toString().trim();
   });
 
-  rec.participant_code = rec.participant_code.toUpperCase();
   rec.voice_training = fd.getAll('voice_training').join('; ');
 
   rec.consent_analysis = fd.get('consent_analysis') ? 1 : 0;
